@@ -12,6 +12,11 @@
 # Plugin .env file
 /simply-poly/.env
 
+# PHPUnit / Composer
+/.phpunit.cache/   
+/vendor/
+/composer.lock
+
 # OS junk
 .DS_Store
 Thumbs.db
