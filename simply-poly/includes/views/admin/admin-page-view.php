@@ -13,7 +13,7 @@ class AdminPageView extends AbstractView
         if (!is_admin()) wp_die('security_check_failed', 'security_check_failed', array('response' => 403));
 ?>
 
-<div class="wrap">
+<div class="wrap simply-poly-settings">
     <h1><?php echo get_admin_page_title() ?></h1>
     <form method="POST" action="options.php">
 
@@ -150,10 +150,6 @@ class AdminPageView extends AbstractView
 </div>
 
 <?php
-        wp_enqueue_style('select2', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css');
-        wp_enqueue_script('select2', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js', ['jquery']);
-        wp_enqueue_script('simply-poly-admin', SIMPLY_POLY_URL . 'assets/js/admin.js', ['jquery'], null, true);
-
         return true;
     }
 }

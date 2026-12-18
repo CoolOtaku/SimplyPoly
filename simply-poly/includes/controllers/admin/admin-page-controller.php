@@ -15,6 +15,7 @@ class AdminPageController extends AbstractController
 
         add_action('admin_menu', [$this, 'get']);
         add_action('admin_init', [$this, 'post']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
     }
 
     public function get($attrs = null): bool
@@ -43,5 +44,32 @@ class AdminPageController extends AbstractController
         register_setting(Helper::LANGUAGES_GROUP, Helper::SHOW_NAMES);
 
         return true;
+    }
+
+    public function enqueueAssets($hook_suffix): void
+    {
+        if ($hook_suffix !== 'toplevel_page_simply-poly-main') return;
+
+        wp_enqueue_style(
+            'simply-poly-shared',
+            SIMPLY_POLY_URL . 'assets/css/main.css',
+            [],
+            '1.1.0'
+        );
+        wp_enqueue_style(
+            'simply-poly-admin',
+            SIMPLY_POLY_URL . 'assets/css/admin.css',
+            ['simply-poly-shared'],
+            '1.1.0'
+        );
+        wp_enqueue_style('select2', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css');
+        wp_enqueue_script('select2', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js', ['jquery']);
+        wp_enqueue_script(
+            'simply-poly-admin',
+            SIMPLY_POLY_URL . 'assets/js/admin.js',
+            ['jquery', 'select2'],
+            '1.1.0',
+            true
+        );
     }
 }

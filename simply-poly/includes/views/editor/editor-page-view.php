@@ -31,7 +31,12 @@ class EditorPageView extends AbstractView
 
     <?php
         remove_action('wp_footer', 'wp_admin_bar_render', 1000);
-        wp_enqueue_style('simply-poly-editor', SIMPLY_POLY_URL . 'assets/css/editor.css', [], null);
+        wp_enqueue_style(
+            'simply-poly-editor',
+            SIMPLY_POLY_URL . 'assets/css/editor.css',
+            [],
+            filemtime(SIMPLY_POLY_PATH . 'assets/css/editor.css')
+        );
         wp_head();
     ?>
 
@@ -70,13 +75,13 @@ class EditorPageView extends AbstractView
     <div class="editor-iframe-wrapper">
         <iframe id="editor-frame"
             sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-top-navigation-by-user-activation"
-            class="editor-iframe" src="<?php echo esc_url($preview_url); ?>"
-            data-css="<?php echo esc_url(SIMPLY_POLY_URL . 'assets/css/editor-frame-view.css'); ?>">
+            class="editor-frame" src="<?php echo esc_url($preview_url); ?>"
+            data-css="<?php echo esc_url(SIMPLY_POLY_URL . 'assets/css/editor-frame-view.css?ver=' . filemtime(SIMPLY_POLY_PATH . 'assets/css/editor-frame-view.css')); ?>">
         </iframe>
     </div>
 
     <!-- TRANSLATION PANEL -->
-    <div id="simplypoly-panel" class="simplypoly-panel hidden">
+    <div id="simplypoly-panel" class="simplypoly-panel hidden" aria-hidden="true">
         <h3><?php echo esc_html__('Translate', Helper::PLUGIN_DOMAIN); ?></h3>
         <div class="simplypoly-source-text"></div>
         <div class="simplypoly-languages"></div>
@@ -90,10 +95,18 @@ class EditorPageView extends AbstractView
 
     <?php
         wp_enqueue_script(
+            'simply-poly-panzoom',
+            'https://unpkg.com/@panzoom/panzoom@4.6.2/dist/panzoom.min.js',
+            [],
+            '4.6.2',
+            true
+        );
+
+        wp_enqueue_script(
             'simply-poly-editor',
             SIMPLY_POLY_URL . 'assets/js/editor.js',
-            ['jquery'],
-            null,
+            ['jquery', 'simply-poly-panzoom'],
+            filemtime(SIMPLY_POLY_PATH . 'assets/js/editor.js'),
             true
         );
 

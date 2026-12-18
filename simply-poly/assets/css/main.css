@@ -1,43 +1,151 @@
 /* All */
-:root {
-    --primary-color: #3498db;
-    --accent-color: #73C8D2;
-    --success-color: #00ff00;
-    --error-color: #e74c3c;
-    --warning-color: #f39c12;
-    --body-bg-color: #1e1e1e;
-    --widget-bg-color: #2d2d2d;
-    --wrapper-bg-color: #202020;
-    --text-color: white;
-    --text-font-size: 16px;
-    --button-font-size: 20px;
-    --button-border-radius: 12px;
+.simply-poly-settings,
+body.simplypoly-editor,
+body.toplevel_page_simply-poly-main {
+    --primary-color: #4f9cff;
+    --accent-color: #56d4c5;
+    --success-color: #42d392;
+    --error-color: #ff657a;
+    --warning-color: #ffb454;
+    --body-bg-color: #0d111a;
+    --widget-bg-color: #171e2b;
+    --wrapper-bg-color: #111722;
+    --surface-raised: #202a3a;
+    --surface-hover: #29364a;
+    --border-color: rgba(180, 198, 222, .14);
+    --text-color: #edf3fb;
+    --muted-text-color: #a4b1c3;
+    --text-font-size: 15px;
+    --button-font-size: 14px;
+    --button-border-radius: 10px;
+    --shadow-soft: 0 12px 36px rgba(0, 0, 0, .2);
+    --motion-fast: 160ms ease;
+    --motion-standard: 240ms cubic-bezier(.2, .75, .25, 1);
+    color-scheme: dark;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* scroll */
-::-webkit-scrollbar,
-scrollbar {
-	width: 4px !important;
-	height: 4px !important;
+.simply-poly-settings ::-webkit-scrollbar,
+body.simplypoly-editor ::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
 }
 
-::-webkit-scrollbar-track,
-scrollbar-track {
-	background: var(--widget-bg-color) !important;
-	border-radius: 5px !important;
+.simply-poly-settings ::-webkit-scrollbar-track,
+body.simplypoly-editor ::-webkit-scrollbar-track {
+	background: var(--wrapper-bg-color);
+	border-radius: 8px;
 }
 
-::-webkit-scrollbar-thumb,
-scrollbar-thumb {
-	border-radius: 5px !important;
+.simply-poly-settings ::-webkit-scrollbar-thumb,
+body.simplypoly-editor ::-webkit-scrollbar-thumb {
+	background: #46556c;
+	border: 2px solid var(--wrapper-bg-color);
+	border-radius: 8px;
 }
 
-::-webkit-scrollbar-thumb:vertical,
-scrollbar-thumb:vertical {
-	background: linear-gradient(to bottom, var(--primary-color), var(--accent-color)) !important;
+.simply-poly-settings ::-webkit-scrollbar-thumb:vertical,
+body.simplypoly-editor ::-webkit-scrollbar-thumb:vertical {
+	background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
 }
 
-::-webkit-scrollbar-thumb:horizontal,
-scrollbar-thumb:horizontal {
-	background: linear-gradient(to right, var(--primary-color), var(--accent-color)) !important;
+.simply-poly-settings ::-webkit-scrollbar-thumb:horizontal,
+body.simplypoly-editor ::-webkit-scrollbar-thumb:horizontal {
+	background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+}
+
+.simplypoly-editor button,
+.simply-poly-settings button,
+.simply-poly-settings .button {
+	min-height: 38px;
+	padding: 8px 14px;
+	border: 1px solid transparent;
+	border-radius: var(--button-border-radius);
+	background: linear-gradient(115deg, var(--primary-color), #477ce0);
+	box-shadow: 0 5px 14px rgba(50, 125, 230, .16);
+	color: #fff;
+	font: inherit;
+	font-weight: 650;
+	line-height: 1.25;
+	text-decoration: none;
+	cursor: pointer;
+	transition: transform var(--motion-fast), box-shadow var(--motion-fast), filter var(--motion-fast), border-color var(--motion-fast), background-color var(--motion-fast);
+}
+
+.simplypoly-editor button:hover,
+.simply-poly-settings button:hover,
+.simply-poly-settings .button:hover {
+	transform: translateY(-1px);
+	filter: brightness(1.08);
+	box-shadow: 0 8px 20px rgba(50, 125, 230, .25);
+}
+
+.simplypoly-editor button:active,
+.simply-poly-settings button:active,
+.simply-poly-settings .button:active {
+	transform: translateY(0) scale(.98);
+}
+
+.simplypoly-editor button:focus-visible,
+.simply-poly-settings button:focus-visible,
+.simply-poly-settings .button:focus-visible,
+.simply-poly-settings input:focus-visible,
+.simply-poly-settings select:focus-visible,
+.simply-poly-settings textarea:focus-visible {
+	outline: 2px solid var(--accent-color);
+	outline-offset: 3px;
+}
+
+.simplypoly-editor input,
+.simplypoly-editor textarea,
+.simplypoly-editor select,
+.simply-poly-settings input[type="text"],
+.simply-poly-settings select,
+.simply-poly-settings textarea {
+	min-height: 40px;
+	border: 1px solid var(--border-color);
+	border-radius: 9px;
+	background: var(--wrapper-bg-color);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
+	color: var(--text-color);
+	transition: border-color var(--motion-fast), box-shadow var(--motion-fast), background-color var(--motion-fast);
+}
+
+.simplypoly-editor input:hover,
+.simplypoly-editor textarea:hover,
+.simplypoly-editor select:hover,
+.simply-poly-settings input[type="text"]:hover,
+.simply-poly-settings select:hover,
+.simply-poly-settings textarea:hover {
+	border-color: rgba(86, 212, 197, .55);
+}
+
+.simplypoly-editor input:focus,
+.simplypoly-editor textarea:focus,
+.simplypoly-editor select:focus,
+.simply-poly-settings input[type="text"]:focus,
+.simply-poly-settings select:focus,
+.simply-poly-settings textarea:focus {
+	border-color: var(--accent-color);
+	box-shadow: 0 0 0 3px rgba(86, 212, 197, .13);
+}
+
+@keyframes simply-poly-rise-in {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.simply-poly-settings *,
+	.simply-poly-settings *::before,
+	.simply-poly-settings *::after,
+	body.simplypoly-editor *,
+	body.simplypoly-editor *::before,
+	body.simplypoly-editor *::after {
+		animation-duration: .01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: .01ms !important;
+	}
 }

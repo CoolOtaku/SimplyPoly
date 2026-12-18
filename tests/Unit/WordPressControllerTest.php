@@ -31,6 +31,18 @@ final class WordPressControllerTest extends SimplyPolyTestCase
         ], $GLOBALS['simplypoly_test']['settings']);
     }
 
+    public function testAdminAssetsLoadOnlyOnSimplyPolySettingsScreen(): void
+    {
+        $controller = new AdminPageController();
+
+        $controller->enqueueAssets('dashboard');
+        self::assertSame([], $GLOBALS['simplypoly_test']['enqueued']);
+
+        $controller->enqueueAssets('toplevel_page_simply-poly-main');
+        self::assertCount(3, array_filter($GLOBALS['simplypoly_test']['enqueued'], static fn ($asset) => $asset[0] === 'style'));
+        self::assertCount(2, array_filter($GLOBALS['simplypoly_test']['enqueued'], static fn ($asset) => $asset[0] === 'script'));
+    }
+
     public function testEditorControllerRegistersAjaxAndAdminHooks(): void
     {
         new EditorPageController();

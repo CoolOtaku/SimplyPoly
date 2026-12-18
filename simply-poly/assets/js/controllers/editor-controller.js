@@ -1,7 +1,7 @@
 import EditorState from '../models/editor-state.js';
 import TranslationStore from '../models/translation-store.js';
 
-import EditorFrameView from '../views/editor-frame-view.js';
+import EditorFrameView from '../views/editor-frame-view.js?ver=1.1.3';
 import TranslationPanelView from '../views/translation-panel-view.js';
 
 import TranslationService from '../services/translation-service.js';

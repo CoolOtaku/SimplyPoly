@@ -12,6 +12,7 @@ export default class TranslationPanelView {
         if (!this.el.length) return;
 
         this.el.removeClass('hidden');
+        this.el.attr('aria-hidden', 'false');
         this.isOpen = true;
 
         this.renderSource(payload);
@@ -22,6 +23,7 @@ export default class TranslationPanelView {
 
     hide() {
         this.el.addClass('hidden');
+        this.el.attr('aria-hidden', 'true');
         this.isOpen = false;
 
         jQuery(document).off('click', this.handleOutsideClick);

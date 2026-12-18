@@ -16,7 +16,7 @@ final class AdminPageViewTest extends SimplyPolyTestCase
         (new AdminPageView())->render(null);
     }
 
-    public function testRenderShowsSettingsAndEnqueuesAdminAssets(): void
+    public function testRenderShowsSettingsMarkup(): void
     {
         $GLOBALS['simplypoly_test']['is_admin'] = true;
         $GLOBALS['simplypoly_test']['options'][Helper::LANGUAGES] = ['en'];
@@ -30,6 +30,6 @@ final class AdminPageViewTest extends SimplyPolyTestCase
         self::assertStringContainsString('Languages for translation', $html);
         self::assertStringContainsString('Default language', $html);
         self::assertStringContainsString('[simply_poly_switcher type="dropdown"]', $html);
-        self::assertCount(3, $GLOBALS['simplypoly_test']['enqueued']);
+        self::assertSame([], $GLOBALS['simplypoly_test']['enqueued']);
     }
 }
