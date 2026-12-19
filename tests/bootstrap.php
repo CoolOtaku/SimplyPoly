@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 define('ABSPATH', __DIR__ . '/wordpress/');
+if (!defined('SIMPLY_POLY_VERSION')) define('SIMPLY_POLY_VERSION', '1.2.3');
 define('SIMPLY_POLY_URL', 'https://example.test/wp-content/plugins/simply-poly/');
 define('SIMPLY_POLY_PATH', dirname(__DIR__) . '/simply-poly/');
 
@@ -32,6 +33,7 @@ function simplypoly_test_reset(): void
     $GLOBALS['simplypoly_test'] = [
         'options' => [],
         'post_meta' => [],
+        'pages' => [],
         'hooks' => [],
         'filters' => [],
         'settings' => [],
@@ -41,7 +43,7 @@ function simplypoly_test_reset(): void
         'is_admin' => false,
         'is_singular' => true,
         'is_preview' => false,
-        'current_user_caps' => ['read' => true, 'edit_pages' => true, 'manage_options' => true],
+        'current_user_caps' => ['read' => true, 'edit_pages' => true, 'manage_options' => true, 'edit_post' => true],
         'post_id' => 1,
         'home_url' => 'https://example.test/sample/?existing=1',
         'current_user_logged_in' => true,
@@ -73,7 +75,10 @@ function is_user_logged_in() { return $GLOBALS['simplypoly_test']['current_user_
 function is_ssl() { return $GLOBALS['simplypoly_test']['is_ssl']; }
 function current_user_can($capability) { return $GLOBALS['simplypoly_test']['current_user_caps'][$capability] ?? false; }
 function get_option($key, $default = false) { return $GLOBALS['simplypoly_test']['options'][$key] ?? $default; }
+function update_option($key, $value) { $GLOBALS['simplypoly_test']['options'][$key] = $value; return true; }
 function get_post_meta($post_id, $key, $single = false) { return $GLOBALS['simplypoly_test']['post_meta'][$post_id][$key] ?? ''; }
+function get_pages($args = []) { return $GLOBALS['simplypoly_test']['pages']; }
+function get_the_title($post = 0) { return is_object($post) ? ($post->post_title ?? '') : ''; }
 function update_post_meta($post_id, $key, $value) {
     $GLOBALS['simplypoly_test']['post_meta'][$post_id][$key] = $value;
     $GLOBALS['simplypoly_test']['updated_meta'][] = [$post_id, $key, $value];
@@ -81,12 +86,21 @@ function update_post_meta($post_id, $key, $value) {
 }
 function wp_verify_nonce($nonce, $action) { return $nonce === 'valid-' . $action; }
 function sanitize_text_field($value) { return trim(strip_tags((string) $value)); }
+function sanitize_textarea_field($value) { return trim(strip_tags((string) $value)); }
+function sanitize_key($value) { return preg_replace('/[^a-z0-9_\\-]/', '', strtolower((string) $value)); }
+function sanitize_title($value) { return trim(preg_replace('/[^a-z0-9_-]+/', '-', strtolower((string) $value)), '-'); }
+function absint($value) { return abs((int) $value); }
 function wp_send_json_error($payload = null, $status_code = 200) { throw new SimplyPolyWpException(false, $payload, $status_code); }
 function wp_send_json_success($payload = null, $status_code = 200) { throw new SimplyPolyWpException(true, $payload, $status_code); }
 function add_action($hook, $callback, $priority = 10, $accepted_args = 1) { $GLOBALS['simplypoly_test']['hooks'][$hook][] = [$callback, $priority, $accepted_args]; }
 function add_filter($hook, $callback, $priority = 10, $accepted_args = 1) { $GLOBALS['simplypoly_test']['filters'][$hook][] = [$callback, $priority, $accepted_args]; }
 function add_shortcode($tag, $callback) { $GLOBALS['simplypoly_test']['shortcodes'][$tag] = $callback; }
 function register_setting($group, $name) { $GLOBALS['simplypoly_test']['settings'][] = [$group, $name]; }
+function wp_nonce_field($action, $name = '_wpnonce', $referer = true, $display = true) {
+    $html = '<input type="hidden" name="' . esc_attr($name) . '" value="test-nonce">';
+    if ($display) echo $html;
+    return $html;
+}
 function add_menu_page(...$args) { $GLOBALS['simplypoly_test']['menu'] = $args; }
 function get_admin_page_title() { return 'Simply Poly Settings'; }
 function settings_fields($group) { echo '<input name="settings-group" value="' . esc_attr($group) . '">'; }
@@ -120,6 +134,7 @@ require_once SIMPLY_POLY_PATH . 'includes/controllers/client/translation-control
 require_once SIMPLY_POLY_PATH . 'includes/controllers/client/client-controller.php';
 require_once SIMPLY_POLY_PATH . 'includes/views/client/switch-languages-view.php';
 require_once SIMPLY_POLY_PATH . 'includes/views/admin/admin-page-view.php';
+require_once SIMPLY_POLY_PATH . 'includes/controllers/admin/data-transfer-controller.php';
 require_once SIMPLY_POLY_PATH . 'includes/controllers/admin/admin-page-controller.php';
 require_once SIMPLY_POLY_PATH . 'includes/views/editor/editor-page-view.php';
 require_once SIMPLY_POLY_PATH . 'includes/controllers/editor/editor-page-controller.php';

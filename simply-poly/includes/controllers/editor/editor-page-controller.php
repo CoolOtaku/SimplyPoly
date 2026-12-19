@@ -54,7 +54,7 @@ class EditorPageController extends AbstractController implements UpdatableDeleta
             $actions['simplypoly_translate'] = sprintf(
                 '<a href="%s"><b>%s</b></a>',
                 esc_url($url),
-                '🌐 ' . __('Translate', Helper::PLUGIN_DOMAIN)
+                '🌐 ' . __('Translate', 'simply-poly')
             );
         }
 
@@ -74,7 +74,7 @@ class EditorPageController extends AbstractController implements UpdatableDeleta
 
         $wp_admin_bar->add_node([
             'id' => 'simplypoly_translate',
-            'title' => '🌐 ' . __('Translate', Helper::PLUGIN_DOMAIN),
+            'title' => '🌐 ' . __('Translate', 'simply-poly'),
             'href' => esc_url($url),
             'meta' => ['class' => 'simplypoly-adminbar-button']
         ]);

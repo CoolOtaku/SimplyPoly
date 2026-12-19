@@ -50,6 +50,29 @@ services:
     networks:
       - app-network
 
+  composer:
+    image: composer:2
+    profiles:
+      - tools
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /app
+    environment:
+      COMPOSER_HOME: /tmp/composer
+    volumes:
+      - ./:/app
+
+  i18n:
+    image: wordpress:cli-php8.3
+    profiles:
+      - tools
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /app
+    environment:
+      HOME: /tmp
+    volumes:
+      - ./simply-poly:/app
+    entrypoint: ["/bin/sh", "/app/scripts/build-translations.sh"]
+
 volumes:
   wordpress_data:
   mysql_data:

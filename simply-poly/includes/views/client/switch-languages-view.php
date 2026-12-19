@@ -19,7 +19,7 @@ class SwitchLanguagesView extends AbstractView
                 'simply-poly-switcher',
                 SIMPLY_POLY_URL . 'assets/js/switcher.js',
                 ['jquery'],
-                null,
+                SIMPLY_POLY_VERSION,
                 true
             );
 
@@ -27,7 +27,7 @@ class SwitchLanguagesView extends AbstractView
                 'simply-poly-switcher',
                 SIMPLY_POLY_URL . 'assets/css/switcher.css',
                 [],
-                null
+                SIMPLY_POLY_VERSION
             );
         });
     }

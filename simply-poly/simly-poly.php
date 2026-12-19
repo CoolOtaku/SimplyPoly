@@ -5,7 +5,7 @@ Plugin Name: Simply Poly
 Description: A lightweight multilingual plugin for WordPress that manages translations inside a single page using a visual translation builder.
 Text Domain: simply-poly
 Domain Path: /languages
-Version: 1.0
+Version: 1.2.3
 Author: CoolOtaku
 License: GNU General Public License
 */
@@ -19,6 +19,8 @@ use SimplyPoly\Controllers\EditorPageController;
 
 if (!defined('ABSPATH')) exit;
 
+if (!defined('SIMPLY_POLY_VERSION')) define('SIMPLY_POLY_VERSION', '1.2.3');
+
 class SimplyPolyPlugin
 {
     public function __construct()
@@ -27,6 +29,10 @@ class SimplyPolyPlugin
 
         define('SIMPLY_POLY_URL', plugin_dir_url(__FILE__));
         define('SIMPLY_POLY_PATH', plugin_dir_path(__FILE__));
+
+        add_action('init', static function (): void {
+            load_plugin_textdomain('simply-poly', false, dirname(plugin_basename(__FILE__)) . '/languages');
+        });
 
         foreach (
             [

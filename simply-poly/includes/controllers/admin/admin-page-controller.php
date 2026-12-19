@@ -16,12 +16,13 @@ class AdminPageController extends AbstractController
         add_action('admin_menu', [$this, 'get']);
         add_action('admin_init', [$this, 'post']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
+        new DataTransferController();
     }
 
     public function get($attrs = null): bool
     {
         add_menu_page(
-            '⚙ ' . __('Simply Poly Settings', Helper::PLUGIN_DOMAIN),
+            '⚙ ' . __('Simply Poly Settings', 'simply-poly'),
             esc_html(Helper::PLUGIN_NAME),
             'manage_options',
             'simply-poly-main',
@@ -54,13 +55,13 @@ class AdminPageController extends AbstractController
             'simply-poly-shared',
             SIMPLY_POLY_URL . 'assets/css/main.css',
             [],
-            '1.1.0'
+            SIMPLY_POLY_VERSION
         );
         wp_enqueue_style(
             'simply-poly-admin',
             SIMPLY_POLY_URL . 'assets/css/admin.css',
             ['simply-poly-shared'],
-            '1.1.0'
+            SIMPLY_POLY_VERSION
         );
         wp_enqueue_style('select2', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css');
         wp_enqueue_script('select2', 'https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js', ['jquery']);
@@ -68,7 +69,7 @@ class AdminPageController extends AbstractController
             'simply-poly-admin',
             SIMPLY_POLY_URL . 'assets/js/admin.js',
             ['jquery', 'select2'],
-            '1.1.0',
+            SIMPLY_POLY_VERSION,
             true
         );
     }

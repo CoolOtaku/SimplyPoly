@@ -58,7 +58,7 @@ class TranslationController extends AbstractController implements UpdatableDelet
         update_post_meta($post_id, '_simplypoly_translations', $translations);
 
         wp_send_json_success([
-            'message' => __('Translations saved successfully!', Helper::PLUGIN_DOMAIN),
+            'message' => __('Translations saved successfully!', 'simply-poly'),
             'data' => $translations
         ]);
 

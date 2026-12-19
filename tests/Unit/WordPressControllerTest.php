@@ -41,6 +41,11 @@ final class WordPressControllerTest extends SimplyPolyTestCase
         $controller->enqueueAssets('toplevel_page_simply-poly-main');
         self::assertCount(3, array_filter($GLOBALS['simplypoly_test']['enqueued'], static fn ($asset) => $asset[0] === 'style'));
         self::assertCount(2, array_filter($GLOBALS['simplypoly_test']['enqueued'], static fn ($asset) => $asset[0] === 'script'));
+
+        $adminStyle = array_values(array_filter($GLOBALS['simplypoly_test']['enqueued'], static fn ($asset) => $asset[0] === 'style' && $asset[1][0] === 'simply-poly-admin'))[0];
+        $adminScript = array_values(array_filter($GLOBALS['simplypoly_test']['enqueued'], static fn ($asset) => $asset[0] === 'script' && $asset[1][0] === 'simply-poly-admin'))[0];
+        self::assertSame(SIMPLY_POLY_VERSION, $adminStyle[1][3]);
+        self::assertSame(SIMPLY_POLY_VERSION, $adminScript[1][3]);
     }
 
     public function testEditorControllerRegistersAjaxAndAdminHooks(): void

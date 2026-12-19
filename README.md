@@ -10,6 +10,8 @@
 
 Simply Poly is a lightweight multilingual plugin for WordPress that allows website owners to create and manage translations directly from a visual editor. Unlike traditional multilingual plugins that require duplicate pages or complex translation interfaces, Simply Poly stores translations inside a single page and applies them dynamically depending on the selected language.
 
+Translation import and export formats and matching behavior are documented in [docs/data-transfer.md](docs/data-transfer.md).
+
 The project was developed as a bachelor's qualification work and demonstrates the implementation of a custom multilingual system using WordPress APIs, PHP, JavaScript, jQuery, and Docker.
 
 **Main features:**
@@ -100,6 +102,9 @@ Simply Poly — це легкий мультимовний плагін для W
 
 ```text
 SimplyPoly/
+├── .env.example
+├── docker-compose.yml
+├── run-tests.sh
 ├── simply-poly/
 │   │
 │   ├── assets/
@@ -115,10 +120,11 @@ SimplyPoly/
 │   │
 │   ├── languages/
 │   │
-│   ├── .env
+│   ├── scripts/
+│   │   └── build-translations.sh
 │   ├── all-languages.json
 │   ├── helper.php
-│   └── simply-poly.php
+│   └── simly-poly.php
 │
 ├── screenshots/
 │
@@ -143,6 +149,44 @@ The Docker environment includes:
 * PHP
 * MySQL
 * phpMyAdmin (optional)
+
+### Development tools
+
+Composer and WP-CLI are available as on-demand Compose services and do not start with the WordPress stack.
+
+```bash
+# Run Composer install, regenerate autoload files, and run PHPUnit in Docker.
+./run-tests.sh
+
+# Extract translatable strings, update the Ukrainian PO catalog, and build POT, MO, and PHP catalogs.
+docker compose run --rm i18n
+
+# Run another Composer command inside the Composer container.
+docker compose run --rm composer validate
+```
+
+If your host user is not UID/GID 1000, copy `.env.example` to `.env` and set `LOCAL_UID` and `LOCAL_GID` to your user and group IDs. This keeps generated files owned by your host user.
+
+The plugin uses the WordPress admin locale. Select Ukrainian in your WordPress profile to see the Ukrainian interface.
+
+### Інструменти розробки
+
+Composer і WP-CLI запускаються в окремих Compose-сервісах за потреби й не стартують разом із WordPress.
+
+```bash
+# Встановити залежності, оновити автозавантаження та запустити PHPUnit у Docker.
+./run-tests.sh
+
+# Зібрати POT, оновити український PO-каталог і створити MO та PHP-каталоги.
+docker compose run --rm i18n
+
+# Виконати іншу команду Composer у контейнері.
+docker compose run --rm composer validate
+```
+
+Якщо UID/GID вашого користувача відрізняються від 1000, скопіюйте `.env.example` у `.env` і задайте `LOCAL_UID` та `LOCAL_GID`. Так створені файли належатимуть вашому користувачу.
+
+Плагін використовує мову адміністративної панелі WordPress. Виберіть українську мову у своєму профілі WordPress, щоб побачити український інтерфейс.
 
 #
 

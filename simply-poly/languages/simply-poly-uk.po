@@ -1,47 +1,30 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: SimplyPoly\n"
+"Project-Id-Version: Simply Poly 1.2.3\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-23 11:09+0000\n"
-"PO-Revision-Date: 2026-05-23 11:15+0000\n"
+"POT-Creation-Date: 2026-12-19 00:00+0000\n"
+"PO-Revision-Date: 2026-12-19 00:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: Українська\n"
 "Language: uk\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 && "
-"n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10 >= 2 && n%10<=4 &&(n%100<10||n%100 >= 20)? 1 : 2);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.8.4; wp-7.0; php-8.2.29\n"
-"X-Domain: simply-poly"
+"X-Domain: simply-poly\n"
 
 #. Description of the plugin
-msgid ""
-"A lightweight multilingual plugin for WordPress that manages translations "
-"inside a single page using a visual translation builder."
-msgstr ""
-"Легкий багатомовний плагін для WordPress, який керує перекладами в межах "
-"однієї сторінки за допомогою візуального конструктора перекладів."
+msgid "A lightweight multilingual plugin for WordPress that manages translations inside a single page using a visual translation builder."
+msgstr "Легкий багатомовний плагін для WordPress, який керує перекладами в межах однієї сторінки за допомогою візуального редактора."
 
-#: includes/views/admin/admin-page-view.php:29
-msgid "Languages for translation"
-msgstr "Мови для перекладу"
-
-#: includes/views/admin/admin-page-view.php:39
-msgid "Select one or more languages for translation (Ctrl/Command + click)"
-msgstr "Виберіть одну або кілька мов для перекладу (Ctrl/Command + клік)"
-
-#: includes/controllers/admin/admin-page-controller.php:30
 msgid "Simply Poly Settings"
 msgstr "Налаштування Simply Poly"
 
-#: includes/controllers/editor/editor-page-controller.php:39
-msgid "Translate"
-msgstr "Перекласти"
+msgid "Languages for translation"
+msgstr "Мови для перекладу"
 
-msgid "Translations saved successfully!"
-msgstr "Переклади успішно збережено!"
+msgid "Select one or more languages for translation (Ctrl/Command + click)"
+msgstr "Виберіть одну або кілька мов для перекладу (Ctrl/Command + клацніть)"
 
 msgid "Default language"
 msgstr "Мова за замовчуванням"
@@ -50,24 +33,22 @@ msgid "Main site language"
 msgstr "Основна мова сайту"
 
 msgid "Original content is default language (no translation applied)"
-msgstr ""
-"Оригінальний контент використовується мовою за замовчуванням (переклад не "
-"застосовується)"
+msgstr "Оригінальний вміст використовується як мова за замовчуванням (переклад не застосовується)"
 
 msgid "Switcher display settings"
-msgstr "Налаштування дисплея перемикача"
+msgstr "Налаштування відображення перемикача мов"
 
 msgid "Show flags"
-msgstr "Показати прапори"
+msgstr "Показувати прапори"
 
 msgid "Show language codes (UA, EN...)"
-msgstr "Показати коди мов (UA, EN...)"
+msgstr "Показувати коди мов (UA, EN...)"
 
 msgid "Show language names"
-msgstr "Показати назви мов"
+msgstr "Показувати назви мов"
 
 msgid "Control how language switcher is displayed"
-msgstr "Керування відображенням перемикача мов"
+msgstr "Налаштуйте відображення перемикача мов"
 
 msgid "Dropdown switcher"
 msgstr "Випадаючий перемикач"
@@ -78,24 +59,104 @@ msgstr "Копіювати"
 msgid "Inline switcher"
 msgstr "Вбудований перемикач"
 
-msgid ""
-"Use dropdown or inline shortcode anywhere on the site to display the "
-"language switcher."
-msgstr ""
-"Використовуйте випадаючий список або вбудований шорткод будь-де на сайті, "
-"щоб відобразити перемикач мов."
+msgid "Use dropdown or inline shortcode anywhere on the site to display the language switcher."
+msgstr "Додайте шорткод випадаючого або вбудованого перемикача будь-де на сайті, щоб показати перемикач мов."
+
+msgid "Translation data transfer"
+msgstr "Імпорт та експорт перекладів"
+
+msgid "Export or import page translations and optionally the plugin language settings."
+msgstr "Експортуйте та імпортуйте переклади сторінок і, за потреби, мовні налаштування плагіна."
+
+msgid "Export data"
+msgstr "Експорт даних"
+
+msgid "Choose whether to export all pages or only selected pages, and whether to download one JSON file or a ZIP with a separate JSON file for each page."
+msgstr "Виберіть, експортувати всі сторінки чи лише вибрані, а також завантажити один файл JSON або ZIP-архів з окремим JSON-файлом для кожної сторінки."
+
+msgid "Pages to export"
+msgstr "Сторінки для експорту"
+
+msgid "All pages"
+msgstr "Усі сторінки"
+
+msgid "Selected pages"
+msgstr "Вибрані сторінки"
+
+msgid "The importer checks the ID against the page name or slug, then tries the slug and a unique title. Conflicting identifiers are skipped."
+msgstr "Спочатку імпортер звіряє ID з назвою або slug сторінки, потім шукає за slug і унікальною назвою. Сторінки з суперечливими ідентифікаторами пропускаються."
+
+msgid "File format"
+msgstr "Формат файлу"
+
+msgid "One JSON file"
+msgstr "Один файл JSON"
+
+msgid "ZIP with separate JSON files"
+msgstr "ZIP-архів з окремими файлами JSON"
+
+msgid "Export"
+msgstr "Експортувати"
+
+msgid "Import data"
+msgstr "Імпорт даних"
+
+msgid "Upload a Simply Poly JSON export or a ZIP created by the export tool."
+msgstr "Завантажте файл JSON або ZIP-архів, створений засобом експорту Simply Poly."
+
+msgid "JSON or ZIP file"
+msgstr "Файл JSON або ZIP"
+
+msgid "How to apply page translations"
+msgstr "Як застосувати переклади сторінок"
+
+msgid "Replace translations on matched pages"
+msgstr "Замінити переклади на знайдених сторінках"
+
+msgid "Merge with existing translations"
+msgstr "Об'єднати з наявними перекладами"
+
+msgid "Also import plugin language and switcher settings"
+msgstr "Також імпортувати мовні налаштування плагіна та перемикача"
+
+msgid "Import"
+msgstr "Імпортувати"
+
+msgid "You are not allowed to export Simply Poly data."
+msgstr "У вас немає дозволу експортувати дані Simply Poly."
+
+msgid "Choose at least one page to export."
+msgstr "Виберіть щонайменше одну сторінку для експорту."
+
+msgid "The export could not be created. Check that the selected pages and server ZIP support are available."
+msgstr "Не вдалося створити файл експорту. Перевірте вибрані сторінки та наявність підтримки ZIP на сервері."
+
+msgid "You are not allowed to import Simply Poly data."
+msgstr "У вас немає дозволу імпортувати дані Simply Poly."
+
+msgid "Import complete. Updated: %1$d. Unmatched: %2$d. Ambiguous: %3$d. No edit access: %4$d."
+msgstr "Імпорт завершено. Оновлено: %1$d. Не знайдено: %2$d. Неоднозначні збіги: %3$d. Немає дозволу на редагування: %4$d."
+
+msgid "Plugin settings were imported."
+msgstr "Налаштування плагіна імпортовано."
+
+msgid "Import failed. Check the file format, page data, file size, and ZIP support."
+msgstr "Не вдалося виконати імпорт. Перевірте формат файлу, дані сторінок, розмір файлу та підтримку ZIP."
+
+msgid "Translations saved successfully!"
+msgstr "Переклади успішно збережено!"
 
 msgid "Access denied!"
 msgstr "Доступ заборонено!"
 
 msgid "No post ID provided!"
-msgstr "Ідентифікатор публікації не вказано!"
+msgstr "Не вказано ID запису!"
 
 msgid "Simply Poly Editor"
 msgstr "Редактор Simply Poly"
 
 msgid "Preview: Off"
-msgstr "Preview: Вимкнено"
+msgstr "Попередній перегляд: вимкнено"
 
 msgid "Save"
 msgstr "Зберегти"
@@ -104,4 +165,7 @@ msgid "Refresh"
 msgstr "Оновити"
 
 msgid "Exit"
-msgstr "Вихід"
+msgstr "Вийти"
+
+msgid "Translate"
+msgstr "Перекласти"

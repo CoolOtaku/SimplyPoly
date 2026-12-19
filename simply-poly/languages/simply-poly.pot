@@ -1,56 +1,120 @@
-#, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: SimplyPoly\n"
+"Project-Id-Version: Simply Poly\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-05-23 11:09+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: \n"
-"Language-Team: Українська\n"
-"Language: \n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"POT-Creation-Date: 2026-12-19 00:00+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Loco https://localise.biz/\n"
-"X-Loco-Version: 2.8.1; wp-6.9; php-8.2.28\n"
-"X-Domain: simply-poly"
+"X-Domain: simply-poly\n"
 
 #. Description of the plugin
-msgid ""
-"A lightweight multilingual plugin for WordPress that manages translations "
-"inside a single page using a visual translation builder."
+msgid "A lightweight multilingual plugin for WordPress that manages translations inside a single page using a visual translation builder."
 msgstr ""
 
-#: includes/views/admin/admin-page-view.php:29
-msgid "Languages for translation"
+msgid "Access denied!"
 msgstr ""
 
-#: includes/views/admin/admin-page-view.php:39
-msgid "Select one or more languages for translation (Ctrl/Command + click)"
+msgid "All pages"
 msgstr ""
 
-#: includes/controllers/admin/admin-page-controller.php:30
-msgid "Simply Poly Settings"
+msgid "Also import plugin language and switcher settings"
 msgstr ""
 
-#: includes/controllers/editor/editor-page-controller.php:39
-msgid "Translate"
+msgid "Choose at least one page to export."
 msgstr ""
 
-msgid "Translations saved successfully!"
+msgid "Choose whether to export all pages or only selected pages, and whether to download one JSON file or a ZIP with a separate JSON file for each page."
+msgstr ""
+
+msgid "Control how language switcher is displayed"
+msgstr ""
+
+msgid "Copy"
 msgstr ""
 
 msgid "Default language"
 msgstr ""
 
+msgid "Dropdown switcher"
+msgstr ""
+
+msgid "Exit"
+msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Export data"
+msgstr ""
+
+msgid "Export or import page translations and optionally the plugin language settings."
+msgstr ""
+
+msgid "File format"
+msgstr ""
+
+msgid "How to apply page translations"
+msgstr ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Import complete. Updated: %1$d. Unmatched: %2$d. Ambiguous: %3$d. No edit access: %4$d."
+msgstr ""
+
+msgid "Import data"
+msgstr ""
+
+msgid "Import failed. Check the file format, page data, file size, and ZIP support."
+msgstr ""
+
+msgid "Inline switcher"
+msgstr ""
+
+msgid "JSON or ZIP file"
+msgstr ""
+
+msgid "Languages for translation"
+msgstr ""
+
 msgid "Main site language"
+msgstr ""
+
+msgid "Merge with existing translations"
+msgstr ""
+
+msgid "No post ID provided!"
+msgstr ""
+
+msgid "One JSON file"
 msgstr ""
 
 msgid "Original content is default language (no translation applied)"
 msgstr ""
 
-msgid "Switcher display settings"
+msgid "Pages to export"
+msgstr ""
+
+msgid "Plugin settings were imported."
+msgstr ""
+
+msgid "Preview: Off"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "Replace translations on matched pages"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Select one or more languages for translation (Ctrl/Command + click)"
+msgstr ""
+
+msgid "Selected pages"
 msgstr ""
 
 msgid "Show flags"
@@ -62,40 +126,41 @@ msgstr ""
 msgid "Show language names"
 msgstr ""
 
-msgid "Control how language switcher is displayed"
-msgstr ""
-
-msgid "Dropdown switcher"
-msgstr ""
-
-msgid "Copy"
-msgstr ""
-
-msgid "Inline switcher"
-msgstr ""
-
-msgid ""
-"Use dropdown or inline shortcode anywhere on the site to display the "
-"language switcher."
-msgstr ""
-
-msgid "Access denied!"
-msgstr ""
-
-msgid "No post ID provided!"
-msgstr ""
-
 msgid "Simply Poly Editor"
 msgstr ""
 
-msgid "Preview: Off"
+msgid "Simply Poly Settings"
 msgstr ""
 
-msgid "Save"
+msgid "Switcher display settings"
 msgstr ""
 
-msgid "Refresh"
+msgid "The export could not be created. Check that the selected pages and server ZIP support are available."
 msgstr ""
 
-msgid "Exit"
+msgid "The importer checks the ID against the page name or slug, then tries the slug and a unique title. Conflicting identifiers are skipped."
+msgstr ""
+
+msgid "Translate"
+msgstr ""
+
+msgid "Translation data transfer"
+msgstr ""
+
+msgid "Translations saved successfully!"
+msgstr ""
+
+msgid "Upload a Simply Poly JSON export or a ZIP created by the export tool."
+msgstr ""
+
+msgid "Use dropdown or inline shortcode anywhere on the site to display the language switcher."
+msgstr ""
+
+msgid "You are not allowed to export Simply Poly data."
+msgstr ""
+
+msgid "You are not allowed to import Simply Poly data."
+msgstr ""
+
+msgid "ZIP with separate JSON files"
 msgstr ""

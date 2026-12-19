@@ -10,10 +10,10 @@ class EditorPageView extends AbstractView
 {
     public function render($attrs): string
     {
-        if (!current_user_can('edit_pages')) wp_die(__('Access denied!', Helper::PLUGIN_DOMAIN));
+        if (!current_user_can('edit_pages')) wp_die(__('Access denied!', 'simply-poly'));
 
         $post = isset($_GET['post']) ? intval($_GET['post']) : 0;
-        if (!$post) wp_die(__('No post ID provided!', Helper::PLUGIN_DOMAIN));
+        if (!$post) wp_die(__('No post ID provided!', 'simply-poly'));
 
         $preview_url = get_permalink($post) . '?simplypoly_preview=1';
         $langs = get_option(Helper::LANGUAGES, []);
@@ -27,7 +27,7 @@ class EditorPageView extends AbstractView
 
 <head>
     <meta charset="<?php bloginfo('charset'); ?>">
-    <title><?php echo esc_html__('Simply Poly Editor', Helper::PLUGIN_DOMAIN); ?></title>
+    <title><?php echo esc_html__('Simply Poly Editor', 'simply-poly'); ?></title>
 
     <?php
         remove_action('wp_footer', 'wp_admin_bar_render', 1000);
@@ -49,7 +49,7 @@ class EditorPageView extends AbstractView
         <div class="controls">
             <select id="simplypoly-preview-lang" required="true">
                 <option value="">
-                    <?php echo esc_html__('Preview: Off', Helper::PLUGIN_DOMAIN); ?>
+                    <?php echo esc_html__('Preview: Off', 'simply-poly'); ?>
                 </option>
 
                 <?php foreach ($langs as $lang): ?>
@@ -60,13 +60,13 @@ class EditorPageView extends AbstractView
             </select>
 
             <button class="save" onclick="" disabled="true">
-                💾 <?php echo esc_html__('Save', Helper::PLUGIN_DOMAIN); ?>
+                💾 <?php echo esc_html__('Save', 'simply-poly'); ?>
             </button>
             <button onclick="location.reload()">
-                🗘 <?php echo esc_html__('Refresh', Helper::PLUGIN_DOMAIN); ?>
+                🗘 <?php echo esc_html__('Refresh', 'simply-poly'); ?>
             </button>
             <button class="exit" onclick="window.location='<?php echo admin_url('edit.php?post_type=page'); ?>'">
-                ❌ <?php echo esc_html__('Exit', Helper::PLUGIN_DOMAIN); ?>
+                ❌ <?php echo esc_html__('Exit', 'simply-poly'); ?>
             </button>
         </div>
     </div>
@@ -82,7 +82,7 @@ class EditorPageView extends AbstractView
 
     <!-- TRANSLATION PANEL -->
     <div id="simplypoly-panel" class="simplypoly-panel hidden" aria-hidden="true">
-        <h3><?php echo esc_html__('Translate', Helper::PLUGIN_DOMAIN); ?></h3>
+        <h3><?php echo esc_html__('Translate', 'simply-poly'); ?></h3>
         <div class="simplypoly-source-text"></div>
         <div class="simplypoly-languages"></div>
     </div>
